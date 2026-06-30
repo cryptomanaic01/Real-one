@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoHedge | Tailored Digital Asset Management</title>
+    
+    <!-- FAVICON INTEGRATION -->
+    <link class="favicon" rel="icon" type="image/png" href="favicon.png">
+
+    <style>
+        /* LUXURY PREMIUM FINTECH PALETTE (Anti-AI Template Style) */
+        :root {
+            --bg-main: #0a0b0d;
+            --bg-surface: #121418;
+            --bg-surface-elevated: #1a1d24;
+            --border-subtle: #22262f;
+            --border-focus: #3d4454;
+            
+            /* Classy, non-neon accent tones */
+            --accent-standard: #e2e8f0;
+            --accent-staking: #a7f3d0;
+            --accent-staking-dark: #065f46;
+            --accent-luxe: #d9be8f;
+            --accent-luxe-glow: rgba(217, 190, 143, 0.15);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            
+            --success: #34d399;
+            --danger: #f87171;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* FINE-PRINT DISCLAIMER BANNER */
+        .legal-top-bar {
+            background: #1c1112;
+            border-bottom: 1px solid rgba(248, 113, 113, 0.2);
+            padding: 10px 0;
+            font-size: 11px;
+            color: #fca5a5;
+        }
+        .legal-top-bar .flex {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+        .legal-top-bar strong {
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--danger);
+            flex-shrink: 0;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 0;
+            background: rgba(10, 11, 13, 0.8);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        .brand-logo {
+            height: 32px;
+            width: auto;
+        }
+
+        .logo-text-fallback {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
+        }
+        
+        .nav-btn {
+            background: var(--text-primary);
+            color: var(--bg-main);
+            padding: 10px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s ease;
+        }
+        .nav-btn:hover {
+            background: #e2e8f0;
+            transform: translateY(-1px);
+        }
+
+        /* ASYMMETRIC HERO SECTION */
+        .hero-split {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 40px;
+            padding: 60px 0 40px 0;
+            align-items: center;
+        }
+
+        @media (min-width: 992px) {
+            .hero-split {
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 8px;
+            }
+        }
+
+        .hero-content h1 {
+            font-size: clamp(32px, 5vw, 54px);
+            line-height: 1.1;
+            font-weight: 800;
+            letter-spacing: -0.04em;
+            margin-bottom: 24px;
+            color: var(--text-primary);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-secondary);
+            max-width: 580px;
+            margin-bottom: 30px;
+        }
+
+        /* STATUS BADGE */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        .status-indicator {
+            width: 6px;
+            height: 6px;
+            background: var(--success);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--success);
+        }
+
+        /* QUICK LEDGER TICKER */
+        .ticker-wrap {
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-subtle);
+        }
+        .ticker-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .ticker-tokens {
+            display: flex;
+            gap: 10px;
+        }
+        .token-tag {
+            font-size: 11px;
+            font-weight: 700;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            padding: 3px 10px;
+            border-radius: 4px;
+            color: var(--text-secondary);
+        }
+
+        /* ARCHITECTURE ARCHITECTURAL CARDS */
+        .section-header {
+            margin: 60px 0 30px 0;
+        }
+        .section-header h2 {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+
+        .cards-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .architecture-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.3s ease;
+        }
+        .architecture-card:hover {
+            border-color: var(--border-focus);
+        }
+
+        .architecture-card.premium-tier {
+            border-color: rgba(217, 190, 143, 0.3);
+            background: linear-gradient(180deg, var(--bg-surface) 0%, #151412 100%);
+        }
+        .architecture-card.staking-tier {
+            border-color: rgba(167, 243, 208, 0.2);
+            background: linear-gradient(180deg, var(--bg-surface) 0%, #0d1210 100%);
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+        .track-tag {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: var(--bg-surface-elevated);
+            color: var(--text-secondary);
+        }
+        .track-tag.luxe-tag { background: rgba(217, 190, 143, 0.15); color: var(--accent-luxe); }
+        .track-tag.staking-tag { background: rgba(167, 243, 208, 0.1); color: var(--accent-staking); }
+
+        .track-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; letter-spacing: -0.02em; }
+        .track-cost { font-size: 28px; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.03em; }
+        
+        .feature-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 20px;}
+        .feature-list li { font-size: 14px; color: var(--text-secondary); display: flex; gap: 10px; align-items: flex-start; }
+        .feature-list li::before { content: "—"; color: var(--text-muted); }
+
+        /* THE PRIVATE INTERACTIVE CALCULATOR (DASHBOARD APPLIANCE) */
+        .dashboard-container {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 60px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+        }
+        @media(min-width: 768px) {
+            .dashboard-grid { grid-template-columns: 1.1fr 0.9fr; }
+        }
+
+        .dashboard-controls {
+            padding: 40px;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+        @media(min-width: 768px) {
+            .dashboard-controls { border-bottom: none; border-right: 1px solid var(--border-subtle); }
+        }
+
+        .dashboard-outputs {
+            padding: 40px;
+            background: #0e1013;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* Custom Mode Matrix Buttons */
+        .matrix-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        .matrix-btn {
+            background: var(--bg-main);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .matrix-btn:hover { border-color: var(--border-focus); }
+        .matrix-btn.active[data-plan="standard"] { background: var(--text-primary); color: var(--bg-main); border-color: var(--text-primary); }
+        .matrix-btn.active[data-plan="staking"] { background: #10b981; color: white; border-color: #10b981; }
+        .matrix-btn.active[data-plan="luxe"] { background: var(--accent-luxe); color: var(--bg-main); border-color: var(--accent-luxe); }
+
+        /* Custom Slider Styling */
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .slider-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); }
+        .slider-display-box {
+            font-size: 24px; font-weight: 700; color: var(--text-primary);
+        }
+
+        .custom-range-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            background: var(--bg-main);
+            border-radius: 10px;
+            outline: none;
+            margin-bottom: 30px;
+        }
+        .custom-range-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--text-primary);
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+        .custom-range-slider::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+        /* Output Metrics Layout */
+        .metrics-stack { display: flex; flex-direction: column; gap: 15px; margin-bottom: 30px; }
+        .metric-row { display: flex; justify-content: space-between; align-items: center; font-size: 14px; }
+        .metric-value { font-weight: 600; color: var(--text-primary); }
+        .metric-value.net-gain { font-size: 32px; font-weight: 800; color: var(--text-primary); letter-spacing: -0.04em; }
+        
+        .dynamic-action-btn {
+            display: block;
+            text-align: center;
+            background: var(--text-primary);
+            color: var(--bg-main);
+            padding: 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        .dynamic-action-btn:hover { transform: translateY(-2px); background: #e2e8f0; }
+
+        /* LIVE FEED CONSOLE LOG */
+        .console-box {
+            background: #07080a;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 60px;
+        }
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .console-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted); font-weight: 700; }
+        .console-log {
+            font-family: monospace;
+            font-size: 12px;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .log-line { display: flex; gap: 15px; }
+        .log-ts { color: var(--text-muted); }
+
+        /* MINIMALIST ACCORDION FAQ */
+        .faq-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 60px; }
+        .faq-block {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 20px;
+        }
+        .faq-trigger { font-size: 15px; font-weight: 600; color: var(--text-primary); cursor: pointer; display: flex; justify-content: space-between; }
+        .faq-content { font-size: 14px; color: var(--text-secondary); margin-top: 10px; display: none; line-height: 1.6; }
+
+        /* CLOSING CALL TO ACTION BLOCK */
+        .cta-panel {
+            background: linear-gradient(135deg, #111317 0%, #07080a 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 50px 30px;
+            text-align: center;
+        }
+        .cta-panel h3 { font-size: 28px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.02em; }
+        .cta-panel p { color: var(--text-secondary); max-width: 500px; margin: 0 auto 25px auto; font-size: 15px; }
+        
+        .action-flex-box { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+        @media(min-width: 576px) { .action-flex-box { flex-direction: row; } }
+        
+        .email-anchor {
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-subtle);
+            padding: 12px 24px;
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 14px;
+            transition: border-color 0.2s;
+        }
+        .email-anchor:hover { border-color: var(--border-focus); }
+        .copy-trigger-btn {
+            background: transparent;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+        .copy-trigger-btn:hover { background: var(--bg-surface-elevated); color: var(--text-primary); }
+
+        /* FOOTER */
+        footer {
+            border-top: 1px solid var(--border-subtle);
+            padding-top: 30px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- LEGAL DISCRETION TOP BAR -->
+    <div class="legal-top-bar">
+        <div class="container flex">
+            <strong>Risk Warning</strong>
+            <span>This layout environment acts solely as an educational structure framework. We explicitly do not offer or execute retail billing, brokerage services, or regulated investment advice. Deployed portfolios maintain full exposure to high market volatility and sudden liquidations. You can lose all capital.</span>
+        </div>
+    </div>
+
+    <!-- HEADER NAVIGATION -->
+    <header>
+        <div class="container header-flex">
+            <a href="#" class="logo-container">
+                <img src="logo.png" alt="CryptoHedge" class="brand-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <span class="logo-text-fallback" style="display: none;">CryptoHedge</span>
+            </a>
+            <a href="mailto:cryptohedge47@gmail.com?subject=Inquiry%20CryptoHedge%20Onboarding&body=Hello%20CryptoHedge%20Team%2C%0A%0AI%20would%20like%20to%20apply%20for%20a%20personalized%20account.%0A%0APreferred%20Track%3A%20%5BStandard%20%2F%20Staking%20%2F%20Luxe%20VIP%5D%0AIntended%20Capital%3A%20%24%0A%0AKind%20regards%2C" class="nav-btn">Apply Now</a>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- ASYMMETRIC HERO BLOCK -->
+        <section class="hero-split">
+            <div class="hero-content">
+                <div class="status-pill">
+                    <span class="status-indicator"></span>
+                    <span>Onboarding Active — 4 slots remaining this week</span>
+                </div>
+                <h1>Individual asset deployment. Built without compromises.</h1>
+                <p>We completely reject commingled trading pools. Every portfolio under our engine is strictly isolated, mapping individual algorithmic execution directly to your distinct parameters.</p>
+                
+                <div class="ticker-wrap">
+                    <span class="ticker-title">Supported Rails</span>
+                    <div class="ticker-tokens">
+                        <span class="token-tag">BTC</span>
+                        <span class="token-tag">ETH</span>
+                        <span class="token-tag">SOL</span>
+                        <span class="token-tag">USDT</span>
+                        <span class="token-tag">USDC</span>
+                    </div>
+                </div>
+            </div>
+            <div></div> <!-- Spacer to create human-looking whitespace structural break -->
+        </section>
+
+        <!-- PORTFOLIO TRACK ARCHITECTURES -->
+        <section>
+            <div class="section-header">
+                <h2>Allocation Models</h2>
+            </div>
+            
+            <div class="cards-wrapper">
+                <!-- STANDARD TRACK -->
+                <div class="architecture-card">
+                    <div>
+                        <div class="card-meta">
+                            <span class="track-tag">Performance Focused</span>
+                        </div>
+                        <h3 class="track-title">Standard Track</h3>
+                        <div class="track-cost">From $10</div>
+                        <ul class="feature-list">
+                            <li>Fully isolated ledger execution environment</li>
+                            <li>20% management cut (Extracted purely from net profits)</li>
+                            <li>Zero flat ongoing weekly overhead costs</li>
+                            <li>3-day minimum tracking validation block</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- STAKING VAULT -->
+                <div class="architecture-card staking-tier">
+                    <div>
+                        <div class="card-meta">
+                            <span class="track-tag staking-tag">Fixed Output</span>
+                        </div>
+                        <h3 class="track-title">Staking Vault</h3>
+                        <div class="track-cost">3.5% / mo</div>
+                        <ul class="feature-list">
+                            <li>Predictable generation routed through validator infrastructure</li>
+                            <li>Compounded return distributions processed monthly</li>
+                            <li>Full strategic capital unlock active after month 3</li>
+                            <li>**Requires minimum allocation threshold of $25**</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- LUXE VIP TIER -->
+                <div class="architecture-card premium-tier">
+                    <div>
+                        <div class="card-meta">
+                            <span class="track-tag luxe-tag">Priority Elite</span>
+                        </div>
+                        <h3 class="track-title">Luxe VIP</h3>
+                        <div class="track-cost">From $100</div>
+                        <ul class="feature-list">
+                            <li>Advanced downside hedging protections deployed</li>
+                            <li>Reduced performance split: **Only 15% management cut**</li>
+                            <li>Subject to €15 / weekly infrastructure allocation fee</li>
+                            <li>Direct private communication link provided post-funding</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HIGH TECH WORKBENCH CALCULATOR APPLIANCE -->
+        <section>
+            <div class="section-header">
+                <h2>Simulate Strategy Metrics</h2>
+            </div>
+
+            <div class="dashboard-container">
+                <div class="dashboard-grid">
+                    
+                    <!-- LEFT CONTROLS CONTAINER -->
+                    <div class="dashboard-controls">
+                        <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 12px; letter-spacing: 0.05em;">Select Architecture</div>
+                        <div class="matrix-selector">
+                            <button class="matrix-btn active" data-plan="standard" onclick="selectTrack('standard')">Standard</button>
+                            <button class="matrix-btn" data-plan="staking" onclick="selectTrack('staking')">Staking Node</button>
+                            <button class="matrix-btn" data-plan="luxe" onclick="selectTrack('luxe')">Luxe VIP</button>
+                        </div>
+
+                        <div class="slider-header">
+                            <span class="slider-label">Allocation Capital</span>
+                            <span class="slider-display-box">$<span id="amountDisplay">100</span></span>
+                        </div>
+                        <input type="range" id="capitalSlider" class="custom-range-slider" min="10" max="5000" step="5" value="100" oninput="runSimulation()">
+                        
+                        <div style="font-size: 11px; color: var(--text-muted); line-height: 1.4;" id="boundaryNotice">
+                            Adjust slider configuration parameters to check target trajectory profiles.
+                        </div>
+                    </div>
+
+                    <!-- RIGHT OUTPUT METRICS PANEL -->
+                    <div class="dashboard-outputs">
+                        <div>
+                            <div style="font-size: 11px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; margin-bottom: 20px; letter-spacing: 0.05em;">Simulated Output Profile</div>
+                            
+                            <div class="metrics-stack">
+                                <div class="metric-row">
+                                    <span id="labelGross" style="color: var(--text-secondary);">Estimated Gross Gain Factor</span>
+                                    <span id="valGross" class="metric-value">$50.00</span>
+                                </div>
+                                <div class="metric-row" id="rowPerformanceFee">
+                                    <span id="labelFee" style="color: var(--text-secondary);">Algorithmic Performance Fee</span>
+                                    <span id="valFee" class="metric-value" style="color: var(--danger);;">-$10.00</span>
+                                </div>
+                                <div class="metric-row" style="margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border-subtle);">
+                                    <span style="color: var(--text-secondary); font-weight: 500;">Net Retained Profit</span>
+                                    <span id="valNet" class="metric-value net-gain">$40.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <a id="actionLinkBtn" href="#" class="dynamic-action-btn">
+                            Apply for Standard Track ($100)
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- LIVE LOG TERMINAL FEED -->
+        <section class="console-box">
+            <div class="console-header">
+                <div class="console-title">Live Engine Ledger Activity Log</div>
+                <div style="display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--success); font-weight: 600; text-transform: uppercase;">
+                    <span style="width:5px; height:5px; background: var(--success); border-radius:50%"></span> Syncing
+                </div>
+            </div>
+            <div id="consoleTerminal" class="console-log">
+                <!-- Javascript insertion -->
+            </div>
+        </section>
+
+        <!-- FAQ ACCORDION -->
+        <section>
+            <div class="section-header">
+                <h2>Onboarding FAQ</h2>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-block">
+                    <div class="faq-trigger" onclick="toggleAccordion(this)"><span>Are portfolio funds grouped with other users?</span><span>+</span></div>
+                    <div class="faq-content">Absolutely not. We do not operate pool frameworks. Every person's capital allocation remains distinct, isolated, and personalized exclusively on individual deployment or node staking tracks.</div>
+                </div>
+                <div class="faq-block">
+                    <div class="faq-trigger" onclick="toggleAccordion(this)"><span>How long is my capital locked if I choose the Staking Track?</span><span>+</span></div>
+                    <div class="faq-content">To keep validator nodes stable, your staking capital has a minimum lock-up period of 3 months. After the third month, you can request a complete withdrawal of your initial setup at any moment.</div>
+                </div>
+                <div class="faq-block">
+                    <div class="faq-trigger" onclick="toggleAccordion(this)"><span>How do I secure access to the private Telegram channel?</span><span>+</span></div>
+                    <div class="faq-content">Initial deployment communication is handled strictly via secure email correspondence. Once your account setup and capital allocation are fully verified, your private VIP Telegram connection details are securely forwarded.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ACTION FOOTER CONSOLE -->
+        <section class="cta-panel">
+            <h3>Request Personal Allocation</h3>
+            <p>Onboarding requests are filtered and processed exclusively via secure email tracking networks.</p>
+            <div class="action-flex-box">
+                <a href="mailto:cryptohedge47@gmail.com?subject=Inquiry%20CryptoHedge%20Onboarding&body=Hello%20CryptoHedge%20Team%2C%0A%0AI%20would%20like%20to%20apply%20for%20a%20personalized%20account.%0A%0APreferred%20Track%3A%20%5BStandard%20%2F%20Staking%20%2F%20Luxe%20VIP%5D%0AIntended%20Capital%3A%20%24%0A%0AKind%20regards%2C" class="email-anchor">
+                    📧 cryptohedge47@gmail.com
+                </a>
+                <button class="copy-trigger-btn" onclick="executeCopy()">Copy Contact Plaintext</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- SYSTEM FOOTER -->
+    <footer class="container">
+        <p>&copy; 2026 CryptoHedge. Private educational framework interface. No segment of this deployment represents retail billing or custodial asset holding. Portfolios remain exposed to profound systemic volatility vectors and liquidity shocks. Minimum calculation parameters assume a 3-day baseline monitoring block prior to finalization.</p>
+    </footer>
+
+    <!-- ENGINE CODE LOGIC -->
+    <script>
+        let selectedTrackCode = 'standard';
+
+        function selectTrack(track) {
+            selectedTrackCode = track;
+            
+            // Toggle active styling
+            document.querySelectorAll('.matrix-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`.matrix-btn[data-plan="${track}"]`).classList.add('active');
+
+            const slider = document.getElementById('capitalSlider');
+            const notice = document.getElementById('boundaryNotice');
+            const feeRow = document.getElementById('rowPerformanceFee');
+            let currentVal = parseInt(slider.value);
+
+            // Re-map boundaries beautifully
+            if(track === 'standard') {
+                slider.min = 10;
+                if(currentVal < 10) slider.value = 10;
+                feeRow.style.display = 'flex';
+                document.getElementById('labelGross').innerText = 'Estimated Gross Gain Factor (3 Days)';
+                document.getElementById('labelFee').innerText = 'Algorithmic Performance Fee (20%)';
+                notice.innerText = "Standard trajectory modeling based on 50% target volatility projections.";
+            } else if(track === 'staking') {
+                slider.min = 25; // Enforces minimum 25 limit strictly
+                if(currentVal < 25) slider.value = 25;
+                feeRow.style.display = 'none';
+                document.getElementById('labelGross').innerText = 'Fixed Monthly Staking Yield';
+                notice.innerText = "Staking calculations enforce a locked 3.5% monthly compound parameter over a 3-month anchor node block.";
+            } else if(track === 'luxe') {
+                slider.min = 100;
+                if(currentVal < 100) slider.value = 100;
+                feeRow.style.display = 'flex';
+                document.getElementById('labelGross').innerText = 'Estimated Gross Gain Factor (3 Days)';
+                document.getElementById('labelFee').innerText = 'Luxe VIP Performance Fee (15%)';
+                notice.innerText = "Luxe parameters assume protective trading shields applied. Subject to €15 / weekly infrastructure fee.";
+            }
+
+            runSimulation();
+        }
+
+        function runSimulation() {
+            const slider = document.getElementById('capitalSlider');
+            let amount = parseInt(slider.value);
+            
+            // Strict correction enforce on the fly
+            if (selectedTrackCode === 'staking' && amount < 25) { amount = 25; slider.value = 25; }
+            if (selectedTrackCode === 'standard' && amount < 10) { amount = 10; slider.value = 10; }
+            if (selectedTrackCode === 'luxe' && amount < 100) { amount = 100; slider.value = 100; }
+
+            document.getElementById('amountDisplay').innerText = amount;
+
+            if(selectedTrackCode === 'staking') {
+                const yieldVal = amount * 0.035;
+                document.getElementById('valGross').innerText = '$' + yieldVal.toFixed(2);
+                document.getElementById('valNet').innerText = '$' + yieldVal.toFixed(2);
+            } else {
+                const grossFactor = 0.50;
+                const grossAmount = amount * grossFactor;
+                const feePercentage = (selectedTrackCode === 'standard') ? 0.20 : 0.15;
+                const calculatedFee = grossAmount * feePercentage;
+                const netProfit = grossAmount - calculatedFee;
+
+                document.getElementById('valGross').innerText = '$' + grossAmount.toFixed(2);
+                document.getElementById('valFee').innerText = '-$' + calculatedFee.toFixed(2);
+                document.getElementById('valNet').innerText = '$' + netProfit.toFixed(2);
+            }
+
+            compileEmailString(amount);
+        }
+
+        // COMPILES 100% SECURE ENGELSTALIGE MAILS
+        function compileEmailString(amount) {
+            const actionBtn = document.getElementById('actionLinkBtn');
+            let subjectTrackName = "Standard Portfolio Track";
+            let coreMailBody = "";
+
+            if(selectedTrackCode === 'standard') {
+                subjectTrackName = "Standard Portfolio Allocation";
+                actionBtn.style.background = "var(--text-primary)";
+                actionBtn.style.color = "var(--bg-main)";
+                coreMailBody = `Hello CryptoHedge Team,\n\nI am contacting you to register for a customized account setup.\n\nRequested Allocation Rails: Standard Portfolio Track\nTarget Strategic Capital: $${amount}\n\nPlease forward the deployment instructions.\n\nKind regards,`;
+            } else if(selectedTrackCode === 'staking') {
+                subjectTrackName = "Staking Node Architecture Allocation";
+                actionBtn.style.background = "#10b981";
+                actionBtn.style.color = "white";
+                coreMailBody = `Hello CryptoHedge Team,\n\nI would like to lock into the node ledger setup.\n\nRequested Allocation Rails: High-Yield Staking Track (3.5% / month)\nTarget Strategic Capital: $${amount} (Minimum 3-month parameters acknowledged)\n\nPlease initiate validator binding documentation.\n\nKind regards,`;
+            } else if(selectedTrackCode === 'luxe') {
+                subjectTrackName = "Luxe VIP Account Tier Allocation";
+                actionBtn.style.background = "var(--accent-luxe)";
+                actionBtn.style.color = "var(--bg-main)";
+                coreMailBody = `Hello CryptoHedge Team,\n\nI want to initialize an Elite Luxe VIP individual portfolio track.\n\nRequested Allocation Rails: Luxe VIP Strategic Portfolio\nTarget Strategic Capital: $${amount}\nI accept the baseline structural €15 / week overhead infrastructure requirement.\n\nPlease queue priority communication routing.\n\nKind regards,`;
+            }
+
+            actionBtn.innerText = `Apply for ${subjectTrackName.replace(' Allocation', '')} ($${amount})`;
+            actionBtn.href = `mailto:cryptohedge47@gmail.com?subject=Inquiry%20-%20${encodeURIComponent(subjectTrackName)}&body=${encodeURIComponent(coreMailBody)}`;
+        }
+
+        // TEXT INTERACTION HOOKS
+        function executeCopy() {
+            const mail = "cryptohedge47@gmail.com";
+            const targetBtn = document.querySelector('.copy-trigger-btn');
+            
+            const dummy = document.createElement("input");
+            dummy.value = mail;
+            document.body.appendChild(dummy);
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+
+            const initialText = targetBtn.innerText;
+            targetBtn.innerText = "Copied Address! ✓";
+            targetBtn.style.borderColor = "var(--success)";
+            targetBtn.style.color = "var(--success)";
+            
+            setTimeout(() => {
+                targetBtn.innerText = initialText;
+                targetBtn.style.borderColor = "var(--border-subtle)";
+                targetBtn.style.color = "var(--text-secondary)";
+            }, 2000);
+        }
+
+        function toggleAccordion(trigger) {
+            const content = trigger.nextElementSibling;
+            const sign = trigger.querySelector('span:last-child');
+            if(content.style.display === "block") {
+                content.style.display = "none";
+                sign.innerText = "+";
+            } else {
+                content.style.display = "block";
+                sign.innerText = "−";
+            }
+        }
+
+        // CONSOLE TERMINAL FEED STRINGS
+        const phrasesPool = [
+            "Scanning blockchain ledger nodes for structural deviation...",
+            "Isolated execution database synchronized successfully.",
+            "Analyzing arbitrage cross-pair variables (BTC/USDC tracking deviation).",
+            "Individual algorithmic pipeline testing memory limit maps...",
+            "Risk constraints updated for standard configuration files.",
+            "Staking pool validation active. Validator server ping: 14ms.",
+            "Luxe priority ledger evaluating low-slippage transaction paths."
+        ];
+
+        function pushLog() {
+            const term = document.getElementById('consoleTerminal');
+            if(!term) return;
+            const timestamp = `[${new Date().toTimeString().split(' ')[0]}]`;
+            const logStr = phrasesPool[Math.floor(Math.random() * phrasesPool.length)];
+
+            term.innerHTML += `
+                <div class="log-line">
+                    <span class="log-ts">${timestamp}</span>
+                    <span>${logStr}</span>
+                </div>
+            `;
+            if(term.children.length > 4) { term.removeChild(term.children[0]); }
+        }
+
+        window.onload = function() {
+            runSimulation();
+            for(let i=0; i<4; i++) { pushLog(); }
+            setInterval(pushLog, 5000);
+        };
+    </script>
+</body>
+</html>
